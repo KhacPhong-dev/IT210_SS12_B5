@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Form</title>
+</head>
+<body>
+
+<form th:object="${doctor}"
+      th:action="@{${doctor.id} != null ? '/doctors/update' : '/doctors/add'}"
+      method="post">
+
+    ID: <input type="text" th:field="*{id}"/><br/>
+    Name: <input type="text" th:field="*{name}"/><br/>
+    Specialty: <input type="text" th:field="*{specialty}"/><br/>
+    Experience: <input type="number" th:field="*{experience}"/><br/>
+    Phone: <input type="text" th:field="*{phone}"/><br/>
+    Address: <input type="text" th:field="*{address}"/><br/>
+    Join Date: <input type="date" th:field="*{joinDate}"/><br/>
+    Avatar: <input type="text" th:field="*{avatar}" placeholder="vd: a.png"/><br/>
+
+    <button type="submit">Save</button>
+</form>
+
+
+</body>
+</html>

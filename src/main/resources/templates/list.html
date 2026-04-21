@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor List</title>
+</head>
+<body>
+<h2>Danh sách bác sĩ</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>Avatar</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.specialty}"></td>
+        <td>
+            <img th:src="${!#strings.isEmpty(d.avatar)}
+             ? @{'/images/' + d.avatar}
+             : @{'/images/default.png'}"
+                 width="80"/>
+        </td>
+        <td>
+            <a th:href="@{'/doctors/edit/' + ${d.id}}">Edit</a>
+        </td>
+    </tr>
+</table>
+
+<a th:href="@{/doctors/add}">Thêm bác sĩ</a>
+
+<form th:action="@{/doctors/search}">
+    <input type="text" name="phone" placeholder="Search by phone"/>
+    <button type="submit">Search</button>
+</form>
+
+</body>
+</html>
